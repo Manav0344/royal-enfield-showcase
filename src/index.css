@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --color-re-red: #d41920;
+  --color-re-red-dark: #a51318;
+  --color-re-red-light: #e84349;
+  --color-re-gold: #c5a355;
+  --color-re-gold-dark: #a68932;
+  --color-re-gold-light: #dfc47a;
+  --color-re-olive: #4a5a3a;
+  --color-re-cream: #f5f0e8;
+  --color-re-sand: #e8dcc8;
+  --color-dark-950: #070707;
+  --color-dark-900: #0c0c0c;
+  --color-dark-800: #141414;
+  --color-dark-700: #1c1c1c;
+  --color-dark-600: #252525;
+  --color-dark-500: #303030;
+  --color-dark-400: #3d3d3d;
+  --color-dark-300: #525252;
+  --color-dark-200: #6b6b6b;
+  --color-light-50: #fefefe;
+  --color-light-100: #f9f7f4;
+  --color-light-200: #f0ece5;
+  --color-light-300: #e2ddd3;
+  --color-light-400: #c8c0b2;
+  --color-light-500: #9e9588;
+  --font-heading: 'Oswald', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Reset ONLY html/body/root — NOT * wildcard.
+   The wildcard reset was destroying all Tailwind
+   spacing utilities (p-5, px-4, mb-6, gap-3 etc). */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Theme backgrounds on both html and body */
+.dark,
+.dark body {
+  background-color: #0c0c0c;
+  color: #f9f7f4;
+}
+
+.light,
+.light body {
+  background-color: #f9f7f4;
+  color: #1c1c1c;
+}
+
+/* ─── SCROLLBAR ─── */
+
+/* Mobile: hidden */
+@media (max-width: 767px) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+}
+
+/* Desktop: RE brand colors — deep red to warm gold */
+@media (min-width: 768px) {
+  html { scrollbar-width: thin; scrollbar-color: #b91c1c #141414; }
+  .light { scrollbar-color: #b8860b #f5f0e8; }
+
+  ::-webkit-scrollbar { width: 8px; }
+
+  /* Dark — charcoal track, warm red-to-gold thumb */
+  ::-webkit-scrollbar-track {
+    background: #141414;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ef4444, #b91c1c, #7f1d1d);
+    border-radius: 50px;
+    border: 2px solid #141414;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #f87171, #ef4444, #dc2626);
+  }
+
+  /* Light — cream track, burnished gold thumb */
+  .light ::-webkit-scrollbar-track {
+    background: #f5f0e8;
+  }
+  .light ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #d4a853, #b8860b, #996515);
+    border-radius: 50px;
+    border: 2px solid #f5f0e8;
+  }
+  .light ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #dfc47a, #d4a853, #b8860b);
+  }
+}
+
+/* Brand gradient text */
+.re-gradient {
+  background: linear-gradient(135deg, #d41920, #c5a355);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer text */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.text-shimmer-re {
+  background: linear-gradient(90deg, #d41920, #c5a355, #d41920, #c5a355, #d41920);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
+}
+
+/* Scroll indicator bounce */
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(10px); opacity: 1; }
+}
+.animate-bounce-arrow { animation: bounce-arrow 2s ease-in-out infinite; }
+
+/* Card hover lift */
+.card-lift {
+  transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.card-lift:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+}
+.light .card-lift:hover {
+  box-shadow: 0 25px 60px rgba(0,0,0,0.1);
+}
+
+/* Image zoom on hover */
+.img-zoom { overflow: hidden; }
+.img-zoom img { transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.img-zoom:hover img { transform: scale(1.08); }
+
+/* Glass effect */
+.glass-re {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.light .glass-re {
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Masonry gallery */
+.masonry { column-count: 3; column-gap: 1rem; }
+.masonry-item { break-inside: avoid; margin-bottom: 1rem; }
+@media (max-width: 1024px) { .masonry { column-count: 2; } }
+@media (max-width: 640px) { .masonry { column-count: 1; } }
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid #d41920;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* AOS easing override */
+[data-aos] {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
